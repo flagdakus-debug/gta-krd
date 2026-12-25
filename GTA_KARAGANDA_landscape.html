@@ -1,0 +1,144 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>GTA: KARAGANDA</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bbbd0;font-family:Arial,sans-serif;touch-action:none;user-select:none}
+#game{position:fixed;inset:0}canvas{display:block;width:100%!important;height:100%!important}
+#hud{position:fixed;top:10px;left:14px;color:white;text-shadow:0 2px 4px #000;font-weight:bold;z-index:2;font-size:15px}
+#objective{display:block;color:#ffe17a;font-size:12px;margin-top:4px}
+#fsBtn{position:fixed;top:10px;right:14px;z-index:6;width:38px;height:38px;padding:0;border-radius:10px;background:#1118;color:#fff;border:1px solid #fff6;font-size:18px;display:grid;place-items:center}
+#joy{position:fixed;bottom:18px;left:22px;width:110px;height:110px;border:2px solid #fff9;border-radius:50%;background:#1116;z-index:3}
+#knob{position:absolute;left:33px;top:33px;width:40px;height:40px;border-radius:50%;background:#fffb;border:2px solid white}
+#look{position:fixed;right:0;bottom:0;width:52vw;height:75vh;z-index:1}
+#act{display:none;position:fixed;right:24px;bottom:34px;z-index:5;padding:13px 18px;border:0;border-radius:12px;background:#ffd34d;color:#111;font-weight:bold;font-size:14px;box-shadow:0 4px 12px #0006}
+#dialog{display:none;position:fixed;z-index:8;left:8%;right:8%;bottom:14px;padding:14px 18px;border-radius:14px;background:#101820ed;color:white;border:1px solid #fff8}
+#speaker{color:#ffdc68;font-weight:bold;margin-bottom:6px;font-size:14px}
+#line{font-size:15px;line-height:1.35;min-height:36px}
+#hint{text-align:right;color:#ccd5df;font-size:11px;margin-top:6px}
+#phone{display:none;position:fixed;inset:0;z-index:8;align-items:center;justify-content:center;background:#05080bdd;padding:12px}
+#phonecard{width:min(320px,82vw);height:min(320px,86vh);background:linear-gradient(#293f54,#101820);border:6px solid #17191c;border-radius:24px;padding:16px 20px;color:white;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#phonecard h2{margin:8px 0;font-size:20px}
+#avatar{background:#f0ca53;color:#111;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:24px;font-weight:bold}
+#phoneText{line-height:1.35;margin:12px 0;font-size:14px}
+#phoneHint{margin-top:auto;color:#ffdf70;font-size:11px}
+#start,#finish{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:white;background:#0b141de8}
+#finish{display:none;background:radial-gradient(circle,#263b52,#05070c)}
+.panel{max-width:460px;background:#17232df2;border:1px solid #fff5;border-radius:18px;padding:18px 24px}
+.panel h1{margin:0 0 8px;font-size:24px}
+.panel p{font-size:13px;line-height:1.4;color:#dce5ed;margin:8px 0}
+button{font-size:15px;font-weight:bold;border:0;border-radius:12px;padding:12px 24px;background:#f4c542;color:#111;cursor:pointer}
+#rotate{display:none;position:fixed;inset:0;z-index:20;background:#0b141d;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#rotate .icon{font-size:52px;margin-bottom:14px;animation:tilt 1.8s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0deg)}50%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (max-width:900px){
+  #rotate{display:flex}
+}
+</style></head><body>
+<div id="rotate"><div class="icon">📱</div><h2>Поверните экран горизонтально</h2><p style="color:#cfd9e2;font-size:14px">Игра лучше всего работает в альбомном режиме и на весь экран.</p></div>
+<div id="game"></div>
+<div id="hud">GTA: KARAGANDA <small>MISSION 1</small><span id="objective">Иди к гаражу по стрелке</span></div>
+<button id="fsBtn" title="На весь экран">⛶</button>
+<div id="joy"><div id="knob"></div></div>
+<div id="look"></div>
+<button id="act">Поговорить</button>
+<div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Нажми на диалог, чтобы продолжить ▸</div></div>
+<div id="phone"><div id="phonecard"><small>12:08 · Вызов</small><h2>ЯРИК</h2><div id="avatar">Я</div><div id="phoneText"></div><div id="phoneHint">Нажми на экран, чтобы продолжить ▸</div></div></div>
+<div id="start"><div class="panel"><h1>GTA: KARAGANDA</h1><p><b>Первая сюжетная миссия</b><br>Ты появляешься в парке ДК Майкудука. Найди гараж, поговори с Асаном, позвони Ярику и отправляйся к красному гаражу.</p><p>Слева — движение. Справа — камера. Подойди к персонажу и нажми кнопку действия.</p><button id="play">НАЧАТЬ ИГРУ</button></div></div>
+<div id="finish"><div><h1>ИГРА В РЕЖИМЕ<br>РАЗРАБОТКИ</h1><p>Первая миссия завершена.<br>GTA: KARAGANDA</p></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const $=x=>document.getElementById(x);
+
+async function goFullscreenLandscape(){
+  const el=document.documentElement;
+  try{
+    if(!document.fullscreenElement){
+      if(el.requestFullscreen) await el.requestFullscreen();
+      else if(el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+    }
+  }catch(e){}
+  try{
+    if(screen.orientation && screen.orientation.lock){
+      await screen.orientation.lock('landscape');
+    }
+  }catch(e){}
+}
+
+$('fsBtn').onclick=()=>{
+  if(document.fullscreenElement){
+    document.exitFullscreen?.();
+  }else{
+    goFullscreenLandscape();
+  }
+};
+
+const scene=new T.Scene();scene.background=new T.Color(0x9bbbd0);scene.fog=new T.Fog(0x9bbbd0,65,155);
+const cam=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,220),ren=new T.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,1.5));ren.setSize(innerWidth,innerHeight);$('game').appendChild(ren.domElement);
+scene.add(new T.HemisphereLight(0xe5f4ff,0x536047,2));let sun=new T.DirectionalLight(0xffe4bd,2);sun.position.set(-30,50,25);scene.add(sun);
+const m=c=>new T.MeshStandardMaterial({color:c,roughness:.9});const blockers=[];
+function addBlock(x,z,w,d){blockers.push({x,z,hw:w/2,hd:d/2})}
+function cube(x,y,z,w,h,d,ma){let o=new T.Mesh(new T.BoxGeometry(w,h,d),ma);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+cube(0,-.35,0,180,.7,180,m(0x426b3c));cube(0,.02,0,14,.08,180,m(0x292e33));cube(0,.04,20,60,.12,52,m(0x477342));cube(0,.12,20,5,.15,50,m(0xb7aa91));cube(0,.12,20,56,.15,4,m(0xb7aa91));
+for(let x of [-25,-17,17,25])for(let z of [2,12,31,42]){let tr=new T.Mesh(new T.CylinderGeometry(.13,.2,2,10),m(0x65452b));tr.position.set(x,1,z);scene.add(tr);let crown=new T.Mesh(new T.SphereGeometry(1.2,12,10),m(0x286037));crown.position.set(x,2.5,z);scene.add(crown)}
+cube(0,2.3,53,20,4.6,6,m(0xc6b99f));cube(0,4.8,53,21,.3,6.5,m(0x694630));addBlock(0,53,20,6);
+function garage(x,z,c){cube(x,2,z,13,4,9,m(c));cube(x,1.4,z+4.55,5.5,2.8,.12,m(0x252a2e));addBlock(x,z,13,9)}
+garage(19,-3,0x898985);garage(-27,-25,0xa52c25);
+function bench(x,z){cube(x,.55,z,2.2,.16,.55,m(0x765035));cube(x,.88,z-.18,2.2,.55,.13,m(0x765035));for(let dx of [-.8,.8])cube(x+dx,.28,z,.12,.55,.12,m(0x33383b))}
+for(let [x,z] of [[-8,8],[8,8],[-8,29],[8,29]])bench(x,z);
+for(let x of [-13,13])for(let z of [0,22,42]){let pole=new T.Mesh(new T.CylinderGeometry(.055,.08,4.8,8),m(0x343a40));pole.position.set(x,2.4,z);scene.add(pole);let lamp=new T.Mesh(new T.SphereGeometry(.22,10,8),m(0xffe8a1));lamp.position.set(x,4.85,z);scene.add(lamp)}
+for(let i=0;i<12;i++){let x=(i%2?1:-1)*(38+Math.floor(i/4)*12),z=-35+(i%4)*20,h=10+(i%3)*3;cube(x,h/2,z,11,h,12,m([0xb8a78e,0xc4c5c2,0x8799a4][i%3]));addBlock(x,z,11,12)}
+function person(hero=false,style='default'){let root=new T.Group();scene.add(root);let torso=new T.Group();root.add(torso);let hood=m(hero?0x244b83:(style==='asan'?0x252b31:style==='yarik'?0x7b3027:0x41494e)),pants=m(hero?0x263e72:(style==='asan'?0x20252a:style==='yarik'?0x9a9388:0x30363b)),skin=m(style==='yarik'?0x9b674b:0xb98260);let b=new T.Mesh(new T.BoxGeometry(.9,.9,.5),hood);b.position.y=1.55;torso.add(b);
+if(!hero&&style==='asan'){
+ let shirt=new T.Mesh(new T.BoxGeometry(.43,.62,.035),m(0xbfc4c7));shirt.position.set(0,1.55,.265);torso.add(shirt);
+ let zip=new T.Mesh(new T.BoxGeometry(.035,.83,.025),m(0x9da4aa));zip.position.set(0,1.55,.29);torso.add(zip);
+ let cap=new T.Mesh(new T.SphereGeometry(.29,12,8),m(0x171b20));cap.scale.set(1,.42,1);cap.position.set(0,2.43,0);torso.add(cap);
+ let brim=new T.Mesh(new T.BoxGeometry(.42,.045,.28),m(0x171b20));brim.position.set(0,2.35,.18);torso.add(brim);
+ let chain=new T.Mesh(new T.TorusGeometry(.17,.018,6,20),m(0xd6bd78));chain.position.set(0,1.85,.28);torso.add(chain);
+}
+if(!hero&&style==='yarik'){
+ let print=new T.Mesh(new T.BoxGeometry(.28,.2,.025),m(0xe6d6c5));print.position.set(0,1.58,.27);torso.add(print);
+ let hoodBack=new T.Mesh(new T.SphereGeometry(.3,12,8),m(0x55201e));hoodBack.scale.set(1,.9,.65);hoodBack.position.set(0,1.98,-.17);torso.add(hoodBack);
+ let pocket=new T.Mesh(new T.BoxGeometry(.48,.16,.035),m(0x642722));pocket.position.set(0,1.28,.27);torso.add(pocket);
+}
+let head=new T.Mesh(new T.SphereGeometry(.26,14,12),skin);head.position.y=2.2;torso.add(head);
+let faceDark=m(0x29201d),white=m(0xf7f3e9),iris=m(0x30231d);
+for(let side of [-1,1]){
+ let eye=new T.Mesh(new T.SphereGeometry(.045,10,8),white);eye.scale.set(1,.75,.35);eye.position.set(side*.105,2.235,.235);torso.add(eye);
+ let pupil=new T.Mesh(new T.SphereGeometry(.019,8,6),iris);pupil.position.set(side*.105,2.235,.25);torso.add(pupil);
+ let brow=new T.Mesh(new T.BoxGeometry(.095,.025,.025),faceDark);brow.position.set(side*.105,2.305,.235);brow.rotation.z=side*-.12;torso.add(brow);
+ let ear=new T.Mesh(new T.SphereGeometry(.065,8,6),skin);ear.scale.set(.55,1,.45);ear.position.set(side*.255,2.19,0);torso.add(ear);
+}
+let nose=new T.Mesh(new T.SphereGeometry(.045,8,6),m(0xa96f50));nose.scale.set(.7,.8,.65);nose.position.set(0,2.17,.255);torso.add(nose);
+let mouthBase=new T.Mesh(new T.BoxGeometry(.105,.022,.025),faceDark);mouthBase.position.set(0,2.095,.245);torso.add(mouthBase);
+if(hero){let h=new T.Mesh(new T.SphereGeometry(.34,14,12),m(0x17345c));h.scale.set(1,1,.8);h.position.set(0,2.22,-.13);torso.add(h);for(let i=0;i<16;i++){let p=new T.Mesh(new T.BoxGeometry(.13,.09,.02),m(i%2?0x15365f:0x3976a8));p.position.set(((i*7)%9-4)*.085,1.25+((i*5)%7)*.095,.26);torso.add(p)}let z=new T.Mesh(new T.BoxGeometry(.035,.83,.025),m(0xc4cbd1));z.position.set(0,1.55,.27);torso.add(z);for(let s of [-1,1]){let e=new T.Mesh(new T.BoxGeometry(.07,.05,.025),m(0xf3f3eb));e.position.set(s*.11,2.29,.18);torso.add(e)}let mouth=new T.Mesh(new T.BoxGeometry(.27,.12,.025),m(0x11151b));mouth.position.set(0,2.1,.18);torso.add(mouth);for(let i=0;i<5;i++){let tooth=new T.Mesh(new T.BoxGeometry(.035,.035,.02),m(0xffffff));tooth.position.set(-.1+i*.05,2.14,.2);torso.add(tooth)}}
+let arms=[],legs=[];for(let s of [-1,1]){let a=new T.Group();a.position.set(s*.53,1.85,0);torso.add(a);let sleeve=new T.Mesh(new T.BoxGeometry(.25,.75,.3),hood);sleeve.position.y=-.34;a.add(sleeve);let hand=new T.Mesh(new T.SphereGeometry(.12,10,8),skin);hand.position.y=-.76;a.add(hand);arms.push(a);let l=new T.Group();l.position.set(s*.23,1.08,0);root.add(l);let leg=new T.Mesh(new T.BoxGeometry(hero?.42:.32,1,hero?.45:.35),pants);leg.position.y=-.48;l.add(leg);let shoe=new T.Mesh(new T.BoxGeometry(.44,.17,.62),m(hero?0xe5e8e8:0x17191b));shoe.position.set(0,-.98,.04);l.add(shoe);legs.push(l)}return{root,arms,legs}}
+const hero=person(true),asan=person(false,'asan'),yarik=person(false,'yarik');hero.root.position.set(0,0,12);asan.root.position.set(29,0,3);asan.root.rotation.y=0;yarik.root.position.set(-27,0,-16);yarik.root.rotation.y=0;
+let marker=new T.Group();scene.add(marker);let ar=new T.Mesh(new T.ConeGeometry(.55,1.2,4),m(0xffdc45));ar.rotation.x=Math.PI;marker.add(ar);let ri=new T.Mesh(new T.TorusGeometry(.9,.08,8,24),m(0xffdc45));ri.rotation.x=Math.PI/2;ri.position.y=-.65;marker.add(ri);
+const A=[['АСАН','Здорова, Миха, чо как там дела, короче у меня есть дело. Вообщем тебе же нужны деньги?'],['МИХА','Привет, да нужны, а что?'],['АСАН','Вообщем есть один человек, его зовут Ярик и он много платит. Сейчас я дам его номер тебе и ты ему позвони, если что.']],C=[['ЯРИК','Здравствуйте, кто это?'],['МИХА','Здравствуйте, я насчёт работы, я от Асана.'],['ЯРИК','А, хорошо. Работа не сложная, приходи за красный гараж, там всё обсудим.'],['МИХА','Хорошо.']],Y=[['ЯРИК','Здорова. Вообщем будешь рисовать граффити с нашим названием за деньги.'],['МИХА','Хорошо, ладно, рисовать я хорошо умею. А что рисовать?'],['ЯРИК','Рисуй граффити с ником BIXTER.']];
+let stage=0,target=null,dialog=null,idx=0,mv={x:0,y:0},yaw=0,pitch=.2,joyId=null,lookId=null,origin={},last={},active=false;
+function obj(t){$('objective').textContent=t}
+function show(lines,phone=false){dialog={lines,phone};idx=0;$('dialog').style.display=phone?'none':'block';$('phone').style.display=phone?'flex':'none';draw()}
+function draw(){let [who,txt]=dialog.lines[idx];if(dialog.phone)$('phoneText').textContent=who+': '+txt;else{$('speaker').textContent=who;$('line').textContent=txt}}
+function next(){if(!dialog)return;if(++idx<dialog.lines.length){draw();return}dialog=null;$('dialog').style.display='none';$('phone').style.display='none';if(stage===1){stage=2;obj('Иди к лавочке в парке и позвони Ярику')}else if(stage===3){stage=4;obj('Иди за красный гараж и найди Ярика')}else if(stage===5)$('finish').style.display='flex'}
+$('dialog').onpointerdown=next;$('phone').onpointerdown=next;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+function updateAction(){let p=hero.root.position;target=null;if(stage===0&&dist(p,{x:19,z:4})<5.5){stage=1;obj('Найди Асана возле гаража')}if(stage===1&&dist(p,asan.root.position)<7.0)target='asan';if(stage===2&&dist(p,{x:6,z:17})<4.2)target='call';if(stage===3&&dist(p,{x:-27,z:-25})<4.5){stage=4;obj('Найди Ярика за красным гаражом')}if(stage===4&&dist(p,yarik.root.position)<4.3)target='yarik';$('act').style.display=target?'block':'none';$('act').textContent=target==='call'?'Позвонить Ярику':target==='asan'?'ПОГОВОРИТЬ С АСАНОМ':'ПОГОВОРИТЬ С ЯРИКОМ'}
+$('act').onclick=()=>{if(target==='asan')show(A);else if(target==='call'){stage=3;show(C,true)}else if(target==='yarik'){stage=5;show(Y)}};
+function markerUpdate(t){let p=stage===0?[19,4.5,-3]:stage===1?[29,4.5,3]:stage===2?[6,4.5,17]:stage===3?[-27,4.5,-25]:stage===4?[-27,4.5,-16]:null;marker.visible=!!p;if(p){marker.position.set(p[0],p[1]+Math.sin(t*3)*.16,p[2]);marker.rotation.y=t}}
+const joy=$('joy'),knob=$('knob'),look=$('look');
+joy.onpointerdown=e=>{joyId=e.pointerId;origin={x:e.clientX,y:e.clientY};joy.setPointerCapture(joyId);joyMove(e)};
+function joyMove(e){if(e.pointerId!==joyId)return;let dx=e.clientX-origin.x,dy=e.clientY-origin.y,k=Math.min(1,50/(Math.hypot(dx,dy)||1));dx*=k;dy*=k;mv={x:dx/50,y:-dy/50};knob.style.transform=`translate(${dx}px,${dy}px)`}
+joy.onpointermove=joyMove;
+function joyEnd(e){if(e.pointerId===joyId){joyId=null;mv={x:0,y:0};knob.style.transform='translate(0,0)'}}
+joy.onpointerup=joyEnd;joy.onpointercancel=joyEnd;
+look.onpointerdown=e=>{lookId=e.pointerId;last={x:e.clientX,y:e.clientY};look.setPointerCapture(lookId)};
+look.onpointermove=e=>{if(e.pointerId!==lookId)return;let dx=e.clientX-last.x,dy=e.clientY-last.y;yaw-=dx*.006;pitch=T.MathUtils.clamp(pitch+dy*.004,-.1,.7);last={x:e.clientX,y:e.clientY}};
+look.onpointerup=()=>lookId=null;look.onpointercancel=()=>lookId=null;
+let clock=new T.Clock();
+function animate(){if(!active)return;requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;if(!dialog){let f=mv.y,r=mv.x,d=new T.Vector3(-Math.sin(yaw)*f+Math.cos(yaw)*r,0,-Math.cos(yaw)*f-Math.sin(yaw)*r),walking=d.lengthSq()>.01;if(walking){d.normalize();hero.root.rotation.y=Math.atan2(d.x,d.z);let step=d.clone().multiplyScalar(dt*6),p=hero.root.position;let nx=p.x+step.x,nz=p.z+step.z;const radius=.62;function blocked(x,z){return blockers.some(b=>x+radius>b.x-b.hw&&x-radius<b.x+b.hw&&z+radius>b.z-b.hd&&z-radius<b.z+b.hd)}if(!blocked(nx,p.z))p.x=nx;if(!blocked(p.x,nz))p.z=nz;p.x=T.MathUtils.clamp(p.x,-78,78);p.z=T.MathUtils.clamp(p.z,-78,78)}let s=walking?Math.sin(t*10)*.58:0;hero.legs[0].rotation.x=s;hero.legs[1].rotation.x=-s;hero.arms[0].rotation.x=-s*.75;hero.arms[1].rotation.x=s*.75}updateAction();markerUpdate(t);let off=new T.Vector3(Math.sin(yaw)*8,3.6+pitch*3,Math.cos(yaw)*8);cam.position.lerp(hero.root.position.clone().add(off),.12);cam.lookAt(hero.root.position.x,1.35,hero.root.position.z);ren.render(scene,cam)}
+$('play').onclick=()=>{goFullscreenLandscape();$('start').style.display='none';active=true;clock.start();animate()};
+function onResize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)}
+addEventListener('resize',onResize);
+addEventListener('orientationchange',()=>setTimeout(onResize,150));
+</script></body></html>
